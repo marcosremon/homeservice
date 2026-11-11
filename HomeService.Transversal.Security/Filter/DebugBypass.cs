@@ -14,7 +14,7 @@ public static class DebugBypass
     {
         string expected = Settings.GetSettings().DebugBypassKey;
 
-        if (GeneralUtils.IsNullOrEmpty(expected) || GeneralUtils.IsNullOrEmpty(xDebugKey))
+        if (string.IsNullOrEmpty(expected) || string.IsNullOrEmpty(xDebugKey))
             return false;
 
         return CryptographicOperations.FixedTimeEquals(

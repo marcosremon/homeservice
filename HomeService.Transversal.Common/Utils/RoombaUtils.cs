@@ -103,10 +103,10 @@ public static class RoombaUtils
 
             JsonNode stateNode = root["state"]?["reported"] ?? root;
 
-            if (ReadString(stateNode["pmapId"]) is string pmapId && !GeneralUtils.IsNullOrEmpty(pmapId))
+            if (ReadString(stateNode["pmapId"]) is string pmapId && !string.IsNullOrEmpty(pmapId))
                 roombaState.PmapId = pmapId;
 
-            if (ReadString(stateNode["userPmapvId"]) is string userPmapvId && !GeneralUtils.IsNullOrEmpty(userPmapvId))
+            if (ReadString(stateNode["userPmapvId"]) is string userPmapvId && !string.IsNullOrEmpty(userPmapvId))
                 roombaState.PmapVersion = userPmapvId;
 
             if (ReadInt(stateNode["batPct"]) is int battery)
@@ -189,7 +189,7 @@ public static class RoombaUtils
     {
         Settings settings = Settings.GetSettings();
 
-        if (GeneralUtils.IsNullOrEmpty(settings.RoombaId) || GeneralUtils.IsNullOrEmpty(settings.RoombaBlid))
+        if (string.IsNullOrEmpty(settings.RoombaId) || string.IsNullOrEmpty(settings.RoombaBlid))
         {
             Console.WriteLine("RoombaUtils -> GetRoomInfo -> Configuracion incompleta (ip o blid vacios)");
             return;
@@ -237,7 +237,7 @@ public static class RoombaUtils
     {
         Settings settings = Settings.GetSettings();
 
-        if (GeneralUtils.IsNullOrEmpty(settings.RoombaId) || GeneralUtils.IsNullOrEmpty(settings.RoombaBlid))
+        if (string.IsNullOrEmpty(settings.RoombaId) || string.IsNullOrEmpty(settings.RoombaBlid))
         {
             Console.WriteLine("RoombaUtils -> GetRoombaPhase -> Configuracion incompleta (ip o blid vacios)");
             return null;
@@ -283,9 +283,9 @@ public static class RoombaUtils
     {
         Settings settings = Settings.GetSettings();
 
-        if (GeneralUtils.IsNullOrEmpty(settings.RoombaId) ||
-            GeneralUtils.IsNullOrEmpty(settings.RoombaBlid) ||
-            GeneralUtils.IsNullOrEmpty(settings.RoombaPasswd))
+        if (string.IsNullOrEmpty(settings.RoombaId) ||
+            string.IsNullOrEmpty(settings.RoombaBlid) ||
+            string.IsNullOrEmpty(settings.RoombaPasswd))
         {
             Console.WriteLine("RoombaUtils -> SendRoombaOrder -> Configuracion incompleta (ip, blid o pass vacios)");
             return;
@@ -311,10 +311,10 @@ public static class RoombaUtils
             // antes de mandar una orden por regiones.
             await Task.Delay(TimeSpan.FromSeconds(PmapDiscoverySeconds));
 
-            string finalPmapId = GeneralUtils.IsNullOrEmpty(roombaState.PmapId) ? settings.RoombaPmapId : roombaState.PmapId;
-            string finalPmapVersion = GeneralUtils.IsNullOrEmpty(roombaState.PmapVersion) ? settings.RoombaPmapVersion : roombaState.PmapVersion;
+            string finalPmapId = string.IsNullOrEmpty(roombaState.PmapId) ? settings.RoombaPmapId : roombaState.PmapId;
+            string finalPmapVersion = string.IsNullOrEmpty(roombaState.PmapVersion) ? settings.RoombaPmapVersion : roombaState.PmapVersion;
 
-            if (GeneralUtils.IsNullOrEmpty(finalPmapId))
+            if (string.IsNullOrEmpty(finalPmapId))
             {
                 Console.WriteLine("RoombaUtils -> SendRoombaOrder -> No se pudo obtener pmap_id. Abortando.");
                 return;

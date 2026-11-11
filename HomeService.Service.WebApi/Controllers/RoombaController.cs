@@ -30,9 +30,9 @@ namespace HomeService.Service.WebApi.Controllers
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(createRoombaRequestJson.CallOut) ||
-                    GeneralUtils.IsNullOrEmpty(createRoombaRequestJson.DeviceName) ||
-                    GeneralUtils.IsNullOrEmpty(createRoombaRequestJson.DeviceType))
+                if (string.IsNullOrEmpty(createRoombaRequestJson.CallOut) ||
+                    string.IsNullOrEmpty(createRoombaRequestJson.DeviceName) ||
+                    string.IsNullOrEmpty(createRoombaRequestJson.DeviceType))
                 {
                     ControllerUtils.SetInvalidDataBaseResponseResult(createRoombaResponseJson);
                 }

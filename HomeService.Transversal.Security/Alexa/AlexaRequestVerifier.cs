@@ -73,7 +73,7 @@ public class AlexaRequestVerifier : IAlexaRequestVerifier
         try
         {
             // 1. Validar que las cabeceras llegaron
-            if (GeneralUtils.IsNullOrEmpty(signatureCertChainUrl) || GeneralUtils.IsNullOrEmpty(signature))
+            if (string.IsNullOrEmpty(signatureCertChainUrl) || string.IsNullOrEmpty(signature))
                 return false;
 
             // 2. Validar que la URL del certificado cumple los requisitos de Amazon

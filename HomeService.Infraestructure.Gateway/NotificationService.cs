@@ -29,7 +29,7 @@ namespace HomeService.Infraestructure.Gateway
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(_settings.NtfyTopic))
+                if (string.IsNullOrEmpty(_settings.NtfyTopic))
                 {
                     sendNotificationResponse.ResponseCode = ResponseCodes.OK;
                     sendNotificationResponse.IsSuccess = false;
@@ -41,7 +41,7 @@ namespace HomeService.Infraestructure.Gateway
                     httpRequestMessage.Content = new StringContent(sendNotificationRequest.Message, Encoding.UTF8);
                     httpRequestMessage.Headers.Add("Title", sendNotificationRequest.Title);
 
-                    if (!GeneralUtils.IsNullOrEmpty(sendNotificationRequest.Tags))
+                    if (!string.IsNullOrEmpty(sendNotificationRequest.Tags))
                         httpRequestMessage.Headers.Add("Tags", sendNotificationRequest.Tags);
 
                     using CancellationTokenSource timeout = new CancellationTokenSource(_requestTimeout);

@@ -56,7 +56,7 @@ namespace HomeService.Infraestructure.Gateway
         #region _changeLightStatus
         private async Task _changeLightStatus(LightDto lightDto, LightStatus lightStatus)
         {
-            string topic = !GeneralUtils.IsNullOrEmpty(lightDto.MqttTopic)
+            string topic = !string.IsNullOrEmpty(lightDto.MqttTopic)
                 ? lightDto.MqttTopic
                 : $"home/{lightDto.Location.ToString().ToLowerInvariant()}/lights/cmd";
 

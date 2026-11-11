@@ -25,7 +25,7 @@ public class ApiKeyAuth : Attribute, IAuthorizationFilter
 
         string expected = Settings.GetSettings().InternalApiKey;
 
-        if (GeneralUtils.IsNullOrEmpty(expected))
+        if (string.IsNullOrEmpty(expected))
         {
             context.Result = new ObjectResult(new { detail = "Internal API key no configurada en el servidor." })
             {

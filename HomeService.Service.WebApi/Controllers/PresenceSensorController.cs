@@ -31,9 +31,9 @@ namespace HomeService.Service.WebApi.Controllers
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(createPresenceSensorRequestJson.CallOut) ||
-                    GeneralUtils.IsNullOrEmpty(createPresenceSensorRequestJson.DeviceName) ||
-                    GeneralUtils.IsNullOrEmpty(createPresenceSensorRequestJson.DeviceType))
+                if (string.IsNullOrEmpty(createPresenceSensorRequestJson.CallOut) ||
+                    string.IsNullOrEmpty(createPresenceSensorRequestJson.DeviceName) ||
+                    string.IsNullOrEmpty(createPresenceSensorRequestJson.DeviceType))
                 {
                     ControllerUtils.SetInvalidDataBaseResponseResult(createPresenceSensorResponseJson);
                 }
@@ -74,9 +74,9 @@ namespace HomeService.Service.WebApi.Controllers
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequestJson.CallOut) ||
-                    GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequestJson.DeviceName) ||
-                    GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequestJson.DeviceType))
+                if (string.IsNullOrEmpty(patchPresenceSensorDataRequestJson.CallOut) ||
+                    string.IsNullOrEmpty(patchPresenceSensorDataRequestJson.DeviceName) ||
+                    string.IsNullOrEmpty(patchPresenceSensorDataRequestJson.DeviceType))
                 {
                     ControllerUtils.SetInvalidDataBaseResponseResult(patchPresenceSensorDataResponseJson);
                 }

@@ -67,7 +67,7 @@ namespace HomeService.Infraestructure.Gateway
                     intent?.Slots?.TryGetValue("query", out querySlot);
                     string userText = querySlot?.Value ?? string.Empty;
 
-                    if (GeneralUtils.IsNullOrWhiteSpace(userText))
+                    if (string.IsNullOrWhiteSpace(userText))
                     {
                         speechText = "No te he entendido, ¿puedes repetir?";
                         keepSessionOpen = true;
@@ -128,7 +128,7 @@ namespace HomeService.Infraestructure.Gateway
         // asi que ahi se resuelve por prefijo.
         private static IntentName? _resolveIntentName(string rawIntentName)
         {
-            if (GeneralUtils.IsNullOrEmpty(rawIntentName))
+            if (string.IsNullOrEmpty(rawIntentName))
                 return null;
 
             IntentName? exactIntentName = GeneralUtils.ParseEnumExact<IntentName>(rawIntentName);
@@ -157,7 +157,7 @@ namespace HomeService.Infraestructure.Gateway
             {
                 if (alexaRequest.Session?.Attributes is not null &&
                     alexaRequest.Session.Attributes.TryGetValue(_historyAttribute, out string? historyJson) &&
-                    !GeneralUtils.IsNullOrEmpty(historyJson))
+                    !string.IsNullOrEmpty(historyJson))
                 {
                     return JsonSerializer.Deserialize<List<GeminiTurn>>(historyJson, _jsonOptions) ?? [];
                 }

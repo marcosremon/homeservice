@@ -116,7 +116,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                 {
                     // La hora del evento la pone el servidor al procesar la peticion, no la
                     // que mande el dispositivo.
-                    DateTime eventTime = GeneralUtils.UtcNow();
+                    DateTime eventTime = DateTime.UtcNow ;
 
                     if (patchRoombaStateRequest.IsActivation)
                     {
@@ -135,10 +135,10 @@ namespace HomeService.Infraestructure.Persistence.Repository
                     if (patchRoombaStateRequest.BatteryPercent > 0)
                         roomba.BatteryPercent = patchRoombaStateRequest.BatteryPercent;
 
-                    if (!GeneralUtils.IsNullOrEmpty(patchRoombaStateRequest.PmapId))
+                    if (!string.IsNullOrEmpty(patchRoombaStateRequest.PmapId))
                         roomba.PmapId = patchRoombaStateRequest.PmapId;
 
-                    if (!GeneralUtils.IsNullOrEmpty(patchRoombaStateRequest.UserPmapvId))
+                    if (!string.IsNullOrEmpty(patchRoombaStateRequest.UserPmapvId))
                         roomba.UserPmapvId = patchRoombaStateRequest.UserPmapvId;
 
                     roomba.Phase = patchRoombaStateRequest.Phase.ToString();

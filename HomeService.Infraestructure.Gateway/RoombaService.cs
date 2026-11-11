@@ -56,7 +56,7 @@ namespace HomeService.Infraestructure.Gateway
                 ?? _getSlotValue(alexaSlots, "time")
                 ?? string.Empty;
 
-            if (GeneralUtils.IsNullOrEmpty(time))
+            if (string.IsNullOrEmpty(time))
                 return "No se encontro el tiempo indicado.";
 
             // Sin await a proposito: la respuesta a alexa sale ya y la limpieza

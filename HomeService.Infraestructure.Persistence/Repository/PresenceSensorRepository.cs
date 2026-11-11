@@ -71,7 +71,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                     Presence = createPresenceSensorRequest.Presence,
                     DistanceCm = createPresenceSensorRequest.DistanceCm,
                     Motion = createPresenceSensorRequest.Motion,
-                    LastDetectedPresence = createPresenceSensorRequest.Presence ? GeneralUtils.UtcNow() : DateTime.MinValue,
+                    LastDetectedPresence = createPresenceSensorRequest.Presence ? DateTime.UtcNow : DateTime.MinValue,
                 };
 
                 _context.PresenceSensors.Add(presenceSensor);
@@ -139,13 +139,13 @@ namespace HomeService.Infraestructure.Persistence.Repository
                         }
                         else
                         {
-                            if (!GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequest.Model))
+                            if (!string.IsNullOrEmpty(patchPresenceSensorDataRequest.Model))
                                 device.Model = patchPresenceSensorDataRequest.Model;
 
-                            if (!GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequest.Manufacturer))
+                            if (!string.IsNullOrEmpty(patchPresenceSensorDataRequest.Manufacturer))
                                 device.Manufacturer = patchPresenceSensorDataRequest.Manufacturer;
 
-                            if (!GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequest.MacAddress))
+                            if (!string.IsNullOrEmpty(patchPresenceSensorDataRequest.MacAddress))
                                 device.MacAddress = patchPresenceSensorDataRequest.MacAddress;
 
                             presenceSensor.Ts = patchPresenceSensorDataRequest.Ts;
@@ -154,7 +154,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                             presenceSensor.Motion = patchPresenceSensorDataRequest.Motion;
 
                             if (patchPresenceSensorDataRequest.Presence)
-                                presenceSensor.LastDetectedPresence = GeneralUtils.UtcNow();
+                                presenceSensor.LastDetectedPresence = DateTime.UtcNow ;
 
                             await _context.SaveChangesAsync();
 

@@ -37,7 +37,7 @@ namespace HomeService.Infraestructure.BackgroundTasks.Worker
                 await using AsyncServiceScope serviceScope = _serviceScopeFactory.CreateAsyncScope();
                 IRainSensorRepository rainSensorRepository = serviceScope.ServiceProvider.GetRequiredService<IRainSensorRepository>();
 
-                await rainSensorRepository.ExpireRainStatus(GeneralUtils.UtcNow() - _rainExpiry);
+                await rainSensorRepository.ExpireRainStatus(DateTime.UtcNow  - _rainExpiry);
             }
             catch (Exception ex)
             {

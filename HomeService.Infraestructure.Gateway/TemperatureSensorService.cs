@@ -49,7 +49,7 @@ namespace HomeService.Infraestructure.Gateway
 
             foreach (string parameter in parameters)
             {
-                if (GeneralUtils.IsNullOrEmpty(parameter))
+                if (string.IsNullOrEmpty(parameter))
                     continue;
 
                 // Solo digitos, sin signo ni espacios: si no es un numero es la habitacion.

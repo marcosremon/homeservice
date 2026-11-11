@@ -24,7 +24,7 @@ public static class AlexaUtils
     {
         TimeSpan total = TimeSpan.Zero;
 
-        if (GeneralUtils.IsNullOrEmpty(isoDuration) || !isoDuration.StartsWith('P'))
+        if (string.IsNullOrEmpty(isoDuration) || !isoDuration.StartsWith('P'))
         {
             Console.WriteLine($"[ParseAlexaDuration] Formato invalido: '{isoDuration}'");
             return total;
@@ -67,7 +67,7 @@ public static class AlexaUtils
     // Respuesta de una orden: habla y cierra la sesion.
     public static AlexaResponseContent BuildAlexaResponse(string intentName, string message)
     {
-        string speechText = GeneralUtils.IsNullOrEmpty(message)
+        string speechText = string.IsNullOrEmpty(message)
             ? "Comando recibido correctamente en el Home Lab."
             : message;
 
@@ -84,7 +84,7 @@ public static class AlexaUtils
     // alexa cierra el microfono aunque ShouldEndSession sea false.
     public static AlexaResponseContent BuildConversationResponse(string speechText, bool keepSessionOpen)
     {
-        string speech = GeneralUtils.IsNullOrEmpty(speechText) ? "Si?" : speechText;
+        string speech = string.IsNullOrEmpty(speechText) ? "Si?" : speechText;
 
         AlexaResponseContent alexaResponseContent = new AlexaResponseContent()
         {
@@ -109,7 +109,7 @@ public static class AlexaUtils
     #region CheckSkillOrigin
     public static bool CheckSkillOrigin(AlexaSession? session, string skillId)
     {
-        if (GeneralUtils.IsNullOrEmpty(skillId) || session is null)
+        if (string.IsNullOrEmpty(skillId) || session is null)
             return false;
 
         return session.Application.ApplicationId == skillId;

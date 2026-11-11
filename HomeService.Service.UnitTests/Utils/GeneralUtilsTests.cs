@@ -14,7 +14,7 @@ namespace HomeService.Service.UnitTests.Utils
         [InlineData("a", false)]
         public void IsNullOrEmpty(string? value, bool expected)
         {
-            Assert.Equal(expected, GeneralUtils.IsNullOrEmpty(value));
+            Assert.Equal(expected, string.IsNullOrEmpty(value));
         }
         #endregion
 
@@ -26,7 +26,7 @@ namespace HomeService.Service.UnitTests.Utils
         [InlineData(" a ", false)]
         public void IsNullOrWhiteSpace(string? value, bool expected)
         {
-            Assert.Equal(expected, GeneralUtils.IsNullOrWhiteSpace(value));
+            Assert.Equal(expected, string.IsNullOrWhiteSpace(value));
         }
         #endregion
 
@@ -52,7 +52,7 @@ namespace HomeService.Service.UnitTests.Utils
         public void UtcNow_HasUnspecifiedKindAndUtcValue()
         {
             DateTime before = DateTime.UtcNow;
-            DateTime now = GeneralUtils.UtcNow();
+            DateTime now = DateTime.UtcNow ;
             DateTime after = DateTime.UtcNow;
 
             Assert.Equal(DateTimeKind.Unspecified, now.Kind);

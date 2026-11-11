@@ -142,10 +142,10 @@ namespace HomeService.Infraestructure.Persistence.Repository
                         }
                         else
                         {
-                            if (!GeneralUtils.IsNullOrEmpty(patchTemperatureSensorRequest.Model))
+                            if (!string.IsNullOrEmpty(patchTemperatureSensorRequest.Model))
                                 device.Model = patchTemperatureSensorRequest.Model;
 
-                            if (!GeneralUtils.IsNullOrEmpty(patchTemperatureSensorRequest.MacAddress))
+                            if (!string.IsNullOrEmpty(patchTemperatureSensorRequest.MacAddress))
                                 device.MacAddress = patchTemperatureSensorRequest.MacAddress;
 
                             // Las lecturas son opcionales: solo se pisa lo que llega.

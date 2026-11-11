@@ -29,11 +29,11 @@ namespace HomeService.Service.WebApi.Controllers
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(createRainSensorRequestJson.CallOut) ||
-                    GeneralUtils.IsNullOrEmpty(createRainSensorRequestJson.DeviceName) ||
-                    GeneralUtils.IsNullOrEmpty(createRainSensorRequestJson.DeviceType) ||
-                    GeneralUtils.IsNullOrEmpty(createRainSensorRequestJson.Model) ||
-                    GeneralUtils.IsNullOrEmpty(createRainSensorRequestJson.Manufacturer))
+                if (string.IsNullOrEmpty(createRainSensorRequestJson.CallOut) ||
+                    string.IsNullOrEmpty(createRainSensorRequestJson.DeviceName) ||
+                    string.IsNullOrEmpty(createRainSensorRequestJson.DeviceType) ||
+                    string.IsNullOrEmpty(createRainSensorRequestJson.Model) ||
+                    string.IsNullOrEmpty(createRainSensorRequestJson.Manufacturer))
                 {
                     ControllerUtils.SetInvalidDataBaseResponseResult(createRainSensorResponseJson);
                 }
@@ -73,9 +73,9 @@ namespace HomeService.Service.WebApi.Controllers
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(patchRainSensorRequestJson.CallOut) ||
-                    GeneralUtils.IsNullOrEmpty(patchRainSensorRequestJson.DeviceName) ||
-                    GeneralUtils.IsNullOrEmpty(patchRainSensorRequestJson.DeviceType))
+                if (string.IsNullOrEmpty(patchRainSensorRequestJson.CallOut) ||
+                    string.IsNullOrEmpty(patchRainSensorRequestJson.DeviceName) ||
+                    string.IsNullOrEmpty(patchRainSensorRequestJson.DeviceType))
                 {
                     ControllerUtils.SetInvalidDataBaseResponseResult(patchRainSensorResponseJson);
                 }

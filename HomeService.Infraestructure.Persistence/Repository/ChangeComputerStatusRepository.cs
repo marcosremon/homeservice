@@ -30,9 +30,9 @@ namespace HomeService.Infraestructure.Persistence.Repository
                 string broadcastIp = _settings.LanBroadcastIp;
                 string ipAddress = _settings.LanComputerIp;
 
-                if (GeneralUtils.IsNullOrEmpty(macAddress) ||
-                    GeneralUtils.IsNullOrEmpty(broadcastIp) ||
-                    GeneralUtils.IsNullOrEmpty(ipAddress))
+                if (string.IsNullOrEmpty(macAddress) ||
+                    string.IsNullOrEmpty(broadcastIp) ||
+                    string.IsNullOrEmpty(ipAddress))
                 {
                     turnOnComputerResponse.ResponseCode = ResponseCodes.UNEXPECTED_ERROR;
                     turnOnComputerResponse.IsSuccess = false;
@@ -74,7 +74,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                 string ipAddress = _settings.LanComputerIp;
                 string cachyOsUser = _settings.LanCachyosUser;
 
-                if (GeneralUtils.IsNullOrEmpty(ipAddress) || GeneralUtils.IsNullOrEmpty(cachyOsUser))
+                if (string.IsNullOrEmpty(ipAddress) || string.IsNullOrEmpty(cachyOsUser))
                 {
                     turnOffComputerResponse.ResponseCode = ResponseCodes.UNEXPECTED_ERROR;
                     turnOffComputerResponse.IsSuccess = false;
@@ -111,7 +111,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
             {
                 string ipAddress = _settings.LanComputerIp;
 
-                if (GeneralUtils.IsNullOrEmpty(ipAddress))
+                if (string.IsNullOrEmpty(ipAddress))
                 {
                     getComputerStatusResponse.ResponseCode = ResponseCodes.UNEXPECTED_ERROR;
                     getComputerStatusResponse.IsSuccess = false;

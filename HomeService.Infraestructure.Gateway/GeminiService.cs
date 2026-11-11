@@ -157,7 +157,7 @@ namespace HomeService.Infraestructure.Gateway
                 if (text.Length > _maxSpeechLength)
                     text = text[.._maxSpeechLength];
 
-                if (!GeneralUtils.IsNullOrEmpty(text))
+                if (!string.IsNullOrEmpty(text))
                     return text;
 
                 Console.WriteLine($"[Gemini] sin texto (finishReason={finishReason}): {body}");

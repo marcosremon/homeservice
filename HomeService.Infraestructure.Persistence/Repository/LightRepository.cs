@@ -103,7 +103,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                 else if (light.IsOn != patchLightStatusRequest.IsOn)
                 {
                     light.IsOn = patchLightStatusRequest.IsOn;
-                    light.LastStatusChange = GeneralUtils.UtcNow();
+                    light.LastStatusChange = DateTime.UtcNow ;
 
                     await _context.SaveChangesAsync();
 

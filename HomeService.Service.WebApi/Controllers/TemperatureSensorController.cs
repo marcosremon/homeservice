@@ -29,11 +29,11 @@ namespace HomeService.Service.WebApi.Controllers
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(createTemperatureSensorRequestJson.CallOut) ||
-                    GeneralUtils.IsNullOrEmpty(createTemperatureSensorRequestJson.DeviceName) ||
-                    GeneralUtils.IsNullOrEmpty(createTemperatureSensorRequestJson.DeviceType) ||
-                    GeneralUtils.IsNullOrEmpty(createTemperatureSensorRequestJson.Model) ||
-                    GeneralUtils.IsNullOrEmpty(createTemperatureSensorRequestJson.Manufacturer) ||
+                if (string.IsNullOrEmpty(createTemperatureSensorRequestJson.CallOut) ||
+                    string.IsNullOrEmpty(createTemperatureSensorRequestJson.DeviceName) ||
+                    string.IsNullOrEmpty(createTemperatureSensorRequestJson.DeviceType) ||
+                    string.IsNullOrEmpty(createTemperatureSensorRequestJson.Model) ||
+                    string.IsNullOrEmpty(createTemperatureSensorRequestJson.Manufacturer) ||
                     createTemperatureSensorRequestJson.Temperature == 0.0 ||
                     createTemperatureSensorRequestJson.AdcVoltage == 0.0 ||
                     createTemperatureSensorRequestJson.MeasureAt == 0.0)
@@ -76,9 +76,9 @@ namespace HomeService.Service.WebApi.Controllers
 
             try
             {
-                if (GeneralUtils.IsNullOrEmpty(patchTemperatureSensorRequestJson.CallOut) ||
-                    GeneralUtils.IsNullOrEmpty(patchTemperatureSensorRequestJson.DeviceName) ||
-                    GeneralUtils.IsNullOrEmpty(patchTemperatureSensorRequestJson.DeviceType))
+                if (string.IsNullOrEmpty(patchTemperatureSensorRequestJson.CallOut) ||
+                    string.IsNullOrEmpty(patchTemperatureSensorRequestJson.DeviceName) ||
+                    string.IsNullOrEmpty(patchTemperatureSensorRequestJson.DeviceType))
                 {
                     ControllerUtils.SetInvalidDataBaseResponseResult(patchTemperatureSensorResponseJson);
                 }

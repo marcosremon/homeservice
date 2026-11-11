@@ -121,10 +121,10 @@ public class Settings
         Settings settings = configuration.Get<Settings>() ?? new Settings();
 
         // En pydantic estas dos no tienen default, asi que faltar es un error de arranque.
-        if (GeneralUtils.IsNullOrWhiteSpace(settings.DatabaseUrl))
+        if (string.IsNullOrWhiteSpace(settings.DatabaseUrl))
             throw new InvalidOperationException("Falta la variable de entorno DATABASE_URL.");
 
-        if (GeneralUtils.IsNullOrWhiteSpace(settings.InternalApiKey))
+        if (string.IsNullOrWhiteSpace(settings.InternalApiKey))
             throw new InvalidOperationException("Falta la variable de entorno INTERNAL_API_KEY.");
 
         return settings;

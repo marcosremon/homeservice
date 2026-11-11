@@ -75,7 +75,7 @@ namespace HomeService.Infraestructure.Gateway
                     .WithCleanSession(true);
 
                 // Sin usuario se conecta como anonimo.
-                if (!GeneralUtils.IsNullOrEmpty(_settings.MqttUser))
+                if (!string.IsNullOrEmpty(_settings.MqttUser))
                     optionsBuilder.WithCredentials(_settings.MqttUser, _settings.MqttPassword);
 
                 IMqttClient client = new MqttClientFactory().CreateMqttClient();
