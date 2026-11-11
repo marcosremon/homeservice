@@ -67,13 +67,26 @@ public static class ControllerUtils
     }
     #endregion
 
-    #region SetAlexaResponseResult
-    public static void SetAlexaResponseResult(AlexaResponseJson alexaResponseJson, ResponseCodesJson responseCodeJson, bool isSuccess, string message)
+    #region AlexaResponseResults
+
+    #region SetAlexaErrorResponseResult
+    public static void SetAlexaErrorResponseResult(AlexaResponseJson alexaResponseJson, ResponseCodesJson responseCodesJson, string message)
     {
-        alexaResponseJson.BaseResponseJson.ResponseCodeJson = responseCodeJson;
-        alexaResponseJson.BaseResponseJson.IsSuccess = isSuccess;
+        alexaResponseJson.BaseResponseJson.ResponseCodeJson = responseCodesJson;
+        alexaResponseJson.BaseResponseJson.IsSuccess = false;
         alexaResponseJson.BaseResponseJson.Message = message;
     }
+    #endregion
+
+    #region SetAlexaSuccessResponseResult
+    public static void SetAlexaSuccessResponseResult(AlexaResponseJson alexaResponseJson, string message)
+    {
+        alexaResponseJson.BaseResponseJson.ResponseCodeJson = ResponseCodesJson.OK;
+        alexaResponseJson.BaseResponseJson.IsSuccess = true;
+        alexaResponseJson.BaseResponseJson.Message = message;
+    }
+    #endregion
+
     #endregion
 
     #endregion
