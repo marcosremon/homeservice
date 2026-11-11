@@ -33,16 +33,11 @@ namespace HomeService.Service.WebApi.Controllers
             try
             {
                 TurnOnComputerResponse turnOnComputerResponse = await _changeComputerStatusApplication.TurnOnComputer();
-
-                turnOnComputerResponseJson.ResponseCodeJson = (ResponseCodesJson)turnOnComputerResponse.ResponseCode;
-                turnOnComputerResponseJson.IsSuccess = turnOnComputerResponse.IsSuccess;
-                turnOnComputerResponseJson.Message = turnOnComputerResponse.Message;
+                ControllerUtils.SetBaseResponseResult(turnOnComputerResponse, turnOnComputerResponseJson);
             }
             catch (Exception ex)
             {
-                turnOnComputerResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                turnOnComputerResponseJson.IsSuccess = false;
-                turnOnComputerResponseJson.Message = $"Ha ocurrido un error al encender el ordenador {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(turnOnComputerResponseJson, nameof(ChangeComputerStatusController), nameof(TurnOnComputer), ex.Message);
             }
 
             return ControllerUtils.HttpResults(turnOnComputerResponseJson.ResponseCodeJson, turnOnComputerResponseJson);
@@ -58,16 +53,11 @@ namespace HomeService.Service.WebApi.Controllers
             try
             {
                 TurnOffComputerResponse turnOffComputerResponse = await _changeComputerStatusApplication.TurnOffComputer();
-
-                turnOffComputerResponseJson.ResponseCodeJson = (ResponseCodesJson)turnOffComputerResponse.ResponseCode;
-                turnOffComputerResponseJson.IsSuccess = turnOffComputerResponse.IsSuccess;
-                turnOffComputerResponseJson.Message = turnOffComputerResponse.Message;
+                ControllerUtils.SetBaseResponseResult(turnOffComputerResponse, turnOffComputerResponseJson);
             }
             catch (Exception ex)
             {
-                turnOffComputerResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                turnOffComputerResponseJson.IsSuccess = false;
-                turnOffComputerResponseJson.Message = $"Ha ocurrido un error al apagar el ordenador {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(turnOffComputerResponseJson, nameof(ChangeComputerStatusController), nameof(TurnOffComputer), ex.Message);
             }
 
             return ControllerUtils.HttpResults(turnOffComputerResponseJson.ResponseCodeJson, turnOffComputerResponseJson);
@@ -83,18 +73,13 @@ namespace HomeService.Service.WebApi.Controllers
             try
             {
                 GetComputerStatusResponse getComputerStatusResponse = await _changeComputerStatusApplication.GetComputerStatus();
-
-                getComputerStatusResponseJson.ResponseCodeJson = (ResponseCodesJson)getComputerStatusResponse.ResponseCode;
-                getComputerStatusResponseJson.IsSuccess = getComputerStatusResponse.IsSuccess;
+                ControllerUtils.SetBaseResponseResult(getComputerStatusResponse, getComputerStatusResponseJson);
                 getComputerStatusResponseJson.ComputerStatus = getComputerStatusResponse.ComputerStatus;
-                getComputerStatusResponseJson.Message = getComputerStatusResponse.Message;
             }
             catch (Exception ex)
             {
-                getComputerStatusResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                getComputerStatusResponseJson.IsSuccess = false;
+                ControllerUtils.SetUnexpectedErrorResponseResult(getComputerStatusResponseJson, nameof(ChangeComputerStatusController), nameof(GetComputerStatus), ex.Message);
                 getComputerStatusResponseJson.ComputerStatus = false;
-                getComputerStatusResponseJson.Message = $"Ha ocurrido un error al consultar el estado del ordenador {ex.Message}.";
             }
 
             return ControllerUtils.HttpResults(getComputerStatusResponseJson.ResponseCodeJson, getComputerStatusResponseJson);

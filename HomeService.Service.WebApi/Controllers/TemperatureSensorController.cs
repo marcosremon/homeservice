@@ -5,7 +5,6 @@ using HomeService.Transversal.Common.Utils;
 using HomeService.Transversal.JsonInterchange.HomeAutomation.Sensor.TemperatureSensor.CreateTemperatureSensor;
 using HomeService.Transversal.JsonInterchange.HomeAutomation.Sensor.TemperatureSensor.PatchTemperatureSensor;
 using HomeService.Transversal.Security.Filter;
-using HomeService.Transversal.Wrapper.Json;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HomeService.Service.WebApi.Controllers
@@ -39,9 +38,7 @@ namespace HomeService.Service.WebApi.Controllers
                     createTemperatureSensorRequestJson.AdcVoltage == 0.0 ||
                     createTemperatureSensorRequestJson.MeasureAt == 0.0)
                 {
-                    createTemperatureSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
-                    createTemperatureSensorResponseJson.IsSuccess = false;
-                    createTemperatureSensorResponseJson.Message = "the data is invalid";
+                    ControllerUtils.SetInvalidDataBaseResponseResult(createTemperatureSensorResponseJson);
                 }
                 else
                 {
@@ -59,17 +56,12 @@ namespace HomeService.Service.WebApi.Controllers
                     };
 
                     CreateTemperatureSensorResponse createTemperatureSensorResponse = await _temperatureSensorApplication.CreateTemperatureSensor(createTemperatureSensorRequest);
-
-                    createTemperatureSensorResponseJson.ResponseCodeJson = (ResponseCodesJson)createTemperatureSensorResponse.ResponseCode;
-                    createTemperatureSensorResponseJson.IsSuccess = createTemperatureSensorResponse.IsSuccess;
-                    createTemperatureSensorResponseJson.Message = createTemperatureSensorResponse.Message;
+                    ControllerUtils.SetBaseResponseResult(createTemperatureSensorResponse, createTemperatureSensorResponseJson);
                 }
             }
             catch (Exception ex)
             {
-                createTemperatureSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                createTemperatureSensorResponseJson.IsSuccess = false;
-                createTemperatureSensorResponseJson.Message = $"Ha ocurrido un error al crear el sensor de temperatura {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(createTemperatureSensorResponseJson, nameof(TemperatureSensorController), nameof(CreateTemperatureSensor), ex.Message);
             }
 
             return ControllerUtils.HttpResults(createTemperatureSensorResponseJson.ResponseCodeJson, createTemperatureSensorResponseJson);
@@ -88,9 +80,7 @@ namespace HomeService.Service.WebApi.Controllers
                     GeneralUtils.IsNullOrEmpty(patchTemperatureSensorRequestJson.DeviceName) ||
                     GeneralUtils.IsNullOrEmpty(patchTemperatureSensorRequestJson.DeviceType))
                 {
-                    patchTemperatureSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
-                    patchTemperatureSensorResponseJson.IsSuccess = false;
-                    patchTemperatureSensorResponseJson.Message = "the callOut, device name or device type is invalid";
+                    ControllerUtils.SetInvalidDataBaseResponseResult(patchTemperatureSensorResponseJson);
                 }
                 else
                 {
@@ -107,17 +97,12 @@ namespace HomeService.Service.WebApi.Controllers
                     };
 
                     PatchTemperatureSensorResponse patchTemperatureSensorResponse = await _temperatureSensorApplication.PatchTemperatureSensor(patchTemperatureSensorRequest);
-
-                    patchTemperatureSensorResponseJson.ResponseCodeJson = (ResponseCodesJson)patchTemperatureSensorResponse.ResponseCode;
-                    patchTemperatureSensorResponseJson.IsSuccess = patchTemperatureSensorResponse.IsSuccess;
-                    patchTemperatureSensorResponseJson.Message = patchTemperatureSensorResponse.Message;
+                    ControllerUtils.SetBaseResponseResult(patchTemperatureSensorResponse, patchTemperatureSensorResponseJson);
                 }
             }
             catch (Exception ex)
             {
-                patchTemperatureSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                patchTemperatureSensorResponseJson.IsSuccess = false;
-                patchTemperatureSensorResponseJson.Message = $"Ha ocurrido un error al modificar los datos del sensor de temperatura {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(patchTemperatureSensorResponseJson, nameof(TemperatureSensorController), nameof(PatchTemperatureSensor), ex.Message);
             }
 
             return ControllerUtils.HttpResults(patchTemperatureSensorResponseJson.ResponseCodeJson, patchTemperatureSensorResponseJson);

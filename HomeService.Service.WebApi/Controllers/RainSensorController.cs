@@ -5,7 +5,6 @@ using HomeService.Transversal.Common.Utils;
 using HomeService.Transversal.JsonInterchange.HomeAutomation.Sensor.RainSensor.CreateRainSensor;
 using HomeService.Transversal.JsonInterchange.HomeAutomation.Sensor.RainSensor.PatchRainSensor;
 using HomeService.Transversal.Security.Filter;
-using HomeService.Transversal.Wrapper.Json;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HomeService.Service.WebApi.Controllers
@@ -36,9 +35,7 @@ namespace HomeService.Service.WebApi.Controllers
                     GeneralUtils.IsNullOrEmpty(createRainSensorRequestJson.Model) ||
                     GeneralUtils.IsNullOrEmpty(createRainSensorRequestJson.Manufacturer))
                 {
-                    createRainSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
-                    createRainSensorResponseJson.IsSuccess = false;
-                    createRainSensorResponseJson.Message = "the data is invalid";
+                    ControllerUtils.SetInvalidDataBaseResponseResult(createRainSensorResponseJson);
                 }
                 else
                 {
@@ -56,17 +53,12 @@ namespace HomeService.Service.WebApi.Controllers
                     };
 
                     CreateRainSensorResponse createRainSensorResponse = await _rainSensorApplication.CreateRainSensor(createRainSensorRequest);
-
-                    createRainSensorResponseJson.ResponseCodeJson = (ResponseCodesJson)createRainSensorResponse.ResponseCode;
-                    createRainSensorResponseJson.IsSuccess = createRainSensorResponse.IsSuccess;
-                    createRainSensorResponseJson.Message = createRainSensorResponse.Message;
+                    ControllerUtils.SetBaseResponseResult(createRainSensorResponse, createRainSensorResponseJson);
                 }
             }
             catch (Exception ex)
             {
-                createRainSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                createRainSensorResponseJson.IsSuccess = false;
-                createRainSensorResponseJson.Message = $"Ha ocurrido un error al crear el sensor de lluvia {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(createRainSensorResponseJson, nameof(RainSensorController), nameof(CreateRainSensor), ex.Message);
             }
 
             return ControllerUtils.HttpResults(createRainSensorResponseJson.ResponseCodeJson, createRainSensorResponseJson);
@@ -85,9 +77,7 @@ namespace HomeService.Service.WebApi.Controllers
                     GeneralUtils.IsNullOrEmpty(patchRainSensorRequestJson.DeviceName) ||
                     GeneralUtils.IsNullOrEmpty(patchRainSensorRequestJson.DeviceType))
                 {
-                    patchRainSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
-                    patchRainSensorResponseJson.IsSuccess = false;
-                    patchRainSensorResponseJson.Message = "the callOut, device name or device type is invalid";
+                    ControllerUtils.SetInvalidDataBaseResponseResult(patchRainSensorResponseJson);
                 }
                 else
                 {
@@ -104,18 +94,13 @@ namespace HomeService.Service.WebApi.Controllers
                     };
 
                     PatchRainSensorResponse patchRainSensorResponse = await _rainSensorApplication.PatchRainSensor(patchRainSensorRequest);
-
-                    patchRainSensorResponseJson.ResponseCodeJson = (ResponseCodesJson)patchRainSensorResponse.ResponseCode;
-                    patchRainSensorResponseJson.IsSuccess = patchRainSensorResponse.IsSuccess;
-                    patchRainSensorResponseJson.Message = patchRainSensorResponse.Message;
+                    ControllerUtils.SetBaseResponseResult(patchRainSensorResponse, patchRainSensorResponseJson);
                     patchRainSensorResponseJson.RainStarted = patchRainSensorResponse.RainStarted;
                 }
             }
             catch (Exception ex)
             {
-                patchRainSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                patchRainSensorResponseJson.IsSuccess = false;
-                patchRainSensorResponseJson.Message = $"Ha ocurrido un error al modificar los datos del sensor de lluvia {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(patchRainSensorResponseJson, nameof(RainSensorController), nameof(PatchRainSensor), ex.Message);
             }
 
             return ControllerUtils.HttpResults(patchRainSensorResponseJson.ResponseCodeJson, patchRainSensorResponseJson);

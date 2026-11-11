@@ -5,7 +5,6 @@ using HomeService.Transversal.Common.Utils;
 using HomeService.Transversal.JsonInterchange.HomeAutomation.Sensor.PresenceSensor.CreatePresenceSensor;
 using HomeService.Transversal.JsonInterchange.HomeAutomation.Sensor.PresenceSensor.PatchPresenceSensorData;
 using HomeService.Transversal.Security.Filter;
-using HomeService.Transversal.Wrapper.Json;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HomeService.Service.WebApi.Controllers
@@ -36,9 +35,7 @@ namespace HomeService.Service.WebApi.Controllers
                     GeneralUtils.IsNullOrEmpty(createPresenceSensorRequestJson.DeviceName) ||
                     GeneralUtils.IsNullOrEmpty(createPresenceSensorRequestJson.DeviceType))
                 {
-                    createPresenceSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
-                    createPresenceSensorResponseJson.IsSuccess = false;
-                    createPresenceSensorResponseJson.Message = "the callout, device name or device type is invalid";
+                    ControllerUtils.SetInvalidDataBaseResponseResult(createPresenceSensorResponseJson);
                 }
                 else
                 {
@@ -57,17 +54,12 @@ namespace HomeService.Service.WebApi.Controllers
                     };
 
                     CreatePresenceSensorResponse createPresenceSensorResponse = await _presenceSensorApplication.CreatePresenceSensor(createPresenceSensorRequest);
-
-                    createPresenceSensorResponseJson.ResponseCodeJson = (ResponseCodesJson)createPresenceSensorResponse.ResponseCode;
-                    createPresenceSensorResponseJson.IsSuccess = createPresenceSensorResponse.IsSuccess;
-                    createPresenceSensorResponseJson.Message = createPresenceSensorResponse.Message;
+                    ControllerUtils.SetBaseResponseResult(createPresenceSensorResponse, createPresenceSensorResponseJson);
                 }
             }
             catch (Exception ex)
             {
-                createPresenceSensorResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                createPresenceSensorResponseJson.IsSuccess = false;
-                createPresenceSensorResponseJson.Message = $"Ha ocurrido un error al crear el sensor de presencia {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(createPresenceSensorResponseJson, nameof(PresenceSensorController), nameof(CreatePresenceSensor), ex.Message);
             }
 
             return ControllerUtils.HttpResults(createPresenceSensorResponseJson.ResponseCodeJson, createPresenceSensorResponseJson);
@@ -86,9 +78,7 @@ namespace HomeService.Service.WebApi.Controllers
                     GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequestJson.DeviceName) ||
                     GeneralUtils.IsNullOrEmpty(patchPresenceSensorDataRequestJson.DeviceType))
                 {
-                    patchPresenceSensorDataResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
-                    patchPresenceSensorDataResponseJson.IsSuccess = false;
-                    patchPresenceSensorDataResponseJson.Message = "the callout, device name or device type is invalid";
+                    ControllerUtils.SetInvalidDataBaseResponseResult(patchPresenceSensorDataResponseJson);
                 }
                 else
                 {
@@ -107,17 +97,12 @@ namespace HomeService.Service.WebApi.Controllers
                     };
 
                     PatchPresenceSensorDataResponse patchPresenceSensorDataResponse = await _presenceSensorApplication.PatchPresenceSensorData(patchPresenceSensorDataRequest);
-
-                    patchPresenceSensorDataResponseJson.ResponseCodeJson = (ResponseCodesJson)patchPresenceSensorDataResponse.ResponseCode;
-                    patchPresenceSensorDataResponseJson.IsSuccess = patchPresenceSensorDataResponse.IsSuccess;
-                    patchPresenceSensorDataResponseJson.Message = patchPresenceSensorDataResponse.Message;
+                    ControllerUtils.SetBaseResponseResult(patchPresenceSensorDataResponse, patchPresenceSensorDataResponseJson);
                 }
             }
             catch (Exception ex)
             {
-                patchPresenceSensorDataResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                patchPresenceSensorDataResponseJson.IsSuccess = false;
-                patchPresenceSensorDataResponseJson.Message = $"Ha ocurrido un error al modificar los datos del sensor de presencia {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(patchPresenceSensorDataResponseJson, nameof(PresenceSensorController), nameof(PatchPresenceSensorData), ex.Message);
             }
 
             return ControllerUtils.HttpResults(patchPresenceSensorDataResponseJson.ResponseCodeJson, patchPresenceSensorDataResponseJson);

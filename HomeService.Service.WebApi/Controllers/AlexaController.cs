@@ -35,7 +35,6 @@ namespace HomeService.Service.WebApi.Controllers
         public async Task<IActionResult> SendAlexaOrder([FromHeader(Name = DebugBypass.HeaderName)] string? xDebugKey)
         {
             AlexaResponseJson alexaResponseJson = new AlexaResponseJson();
-            BaseResponseJson baseResponseJson = new BaseResponseJson();
 
             try
             {
@@ -44,9 +43,7 @@ namespace HomeService.Service.WebApi.Controllers
 
                 if (!bypass && !await _alexaRequestVerifier.AmazonApprove(Request))
                 {
-                    baseResponseJson.ResponseCodeJson = ResponseCodesJson.UNAUTHORIZED;
-                    baseResponseJson.IsSuccess = false;
-                    baseResponseJson.Message = "Llamada realizada por un dispositivo no autorizado";
+                    ControllerUtils.SetAlexaResponseResult(alexaResponseJson, ResponseCodesJson.UNAUTHORIZED, false, "Llamada realizada por un dispositivo no autorizado");
                 }
                 else
                 {
@@ -54,15 +51,11 @@ namespace HomeService.Service.WebApi.Controllers
 
                     if (alexaRequestJson?.AlexaRequestData is null)
                     {
-                        baseResponseJson.ResponseCodeJson = ResponseCodesJson.BAD_REQUEST;
-                        baseResponseJson.IsSuccess = false;
-                        baseResponseJson.Message = "AlexaController -> SendAlexaOrder -> AlexaRequestData nula o ausente";
+                        ControllerUtils.SetAlexaResponseResult(alexaResponseJson, ResponseCodesJson.BAD_REQUEST, false, "AlexaController -> SendAlexaOrder -> AlexaRequestData nula o ausente");
                     }
                     else if (!bypass && !AlexaUtils.CheckSkillOrigin(alexaRequestJson.Session, _settings.AlexaSkillId))
                     {
-                        baseResponseJson.ResponseCodeJson = ResponseCodesJson.UNAUTHORIZED;
-                        baseResponseJson.IsSuccess = false;
-                        baseResponseJson.Message = "Peticion de una skill no autorizada";
+                        ControllerUtils.SetAlexaResponseResult(alexaResponseJson, ResponseCodesJson.UNAUTHORIZED, false, "Peticion de una skill no autorizada");
                     }
                     else
                     {
@@ -76,28 +69,19 @@ namespace HomeService.Service.WebApi.Controllers
 
                         AlexaResponse alexaResponse = await _alexaApplication.SendAlexaOrder(alexaRequest);
 
-                        baseResponseJson.ResponseCodeJson = ResponseCodesJson.OK;
-                        baseResponseJson.IsSuccess = true;
-                        baseResponseJson.Message = "All success";
-
                         alexaResponseJson.Version = alexaResponse.Version;
                         alexaResponseJson.SessionAttributes = alexaResponse.SessionAttributes;
                         alexaResponseJson.AlexaResponseContent = alexaResponse.AlexaResponseContent;
+
+                        ControllerUtils.SetAlexaResponseResult(alexaResponseJson, ResponseCodesJson.OK, true, "All success");
                     }
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"AlexaController -> SendAlexaOrder -> Error inesperado {ex}");
-                baseResponseJson.ResponseCodeJson = ResponseCodesJson.UNEXPECTED_ERROR;
-                baseResponseJson.IsSuccess = false;
-                baseResponseJson.Message = "Error inesperado al procesar la peticion";
+                ControllerUtils.SetAlexaResponseResult(alexaResponseJson, ResponseCodesJson.UNEXPECTED_ERROR, false, "Error inesperado al procesar la peticion");
             }
-
-            // Se asigna siempre, tambien en los errores: si no, el codigo HTTP saldria
-            // del BaseResponseJson por defecto (UNEXPECTED_ERROR) y un 401 o un 400 se
-            // devolverian como 500.
-            alexaResponseJson.BaseResponseJson = baseResponseJson;
 
             return ControllerUtils.HttpResults(alexaResponseJson.BaseResponseJson.ResponseCodeJson, alexaResponseJson);
         }

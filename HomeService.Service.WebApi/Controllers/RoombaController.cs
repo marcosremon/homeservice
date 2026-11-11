@@ -6,7 +6,6 @@ using HomeService.Transversal.Common.Utils;
 using HomeService.Transversal.JsonInterchange.Roomba.CreateRoomba;
 using HomeService.Transversal.JsonInterchange.Roomba.PatchRoombaState;
 using HomeService.Transversal.Security.Filter;
-using HomeService.Transversal.Wrapper.Json;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HomeService.Service.WebApi.Controllers
@@ -35,9 +34,7 @@ namespace HomeService.Service.WebApi.Controllers
                     GeneralUtils.IsNullOrEmpty(createRoombaRequestJson.DeviceName) ||
                     GeneralUtils.IsNullOrEmpty(createRoombaRequestJson.DeviceType))
                 {
-                    createRoombaResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
-                    createRoombaResponseJson.IsSuccess = false;
-                    createRoombaResponseJson.Message = "the callout, device name or device type is invalid";
+                    ControllerUtils.SetInvalidDataBaseResponseResult(createRoombaResponseJson);
                 }
                 else
                 {
@@ -52,17 +49,12 @@ namespace HomeService.Service.WebApi.Controllers
                     };
 
                     CreateRoombaResponse createRoombaResponse = await _roombaApplication.CreateRoomba(createRoombaRequest);
-
-                    createRoombaResponseJson.ResponseCodeJson = (ResponseCodesJson)createRoombaResponse.ResponseCode;
-                    createRoombaResponseJson.IsSuccess = createRoombaResponse.IsSuccess;
-                    createRoombaResponseJson.Message = createRoombaResponse.Message;
+                    ControllerUtils.SetBaseResponseResult(createRoombaResponse, createRoombaResponseJson);
                 }
             }
             catch (Exception ex)
             {
-                createRoombaResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                createRoombaResponseJson.IsSuccess = false;
-                createRoombaResponseJson.Message = $"Ha ocurrido un error al crear el roomba {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(createRoombaResponseJson, nameof(RoombaController), nameof(CreateRoomba), ex.Message);
             }
 
             return ControllerUtils.HttpResults(createRoombaResponseJson.ResponseCodeJson, createRoombaResponseJson);
@@ -96,16 +88,11 @@ namespace HomeService.Service.WebApi.Controllers
                 };
 
                 PatchRoombaStateResponse patchRoombaStateResponse = await _roombaApplication.PatchRoombaState(patchRoombaStateRequest);
-
-                patchRoombaStateResponseJson.ResponseCodeJson = (ResponseCodesJson)patchRoombaStateResponse.ResponseCode;
-                patchRoombaStateResponseJson.IsSuccess = patchRoombaStateResponse.IsSuccess;
-                patchRoombaStateResponseJson.Message = patchRoombaStateResponse.Message;
+                ControllerUtils.SetBaseResponseResult(patchRoombaStateResponse, patchRoombaStateResponseJson);
             }
             catch (Exception ex)
             {
-                patchRoombaStateResponseJson.ResponseCodeJson = ResponseCodesJson.INTERNAL_SERVER_ERROR;
-                patchRoombaStateResponseJson.IsSuccess = false;
-                patchRoombaStateResponseJson.Message = $"Ha ocurrido un error al actualizar el estado del roomba {ex.Message}.";
+                ControllerUtils.SetUnexpectedErrorResponseResult(patchRoombaStateResponseJson, nameof(RoombaController), nameof(PatchRoombaState), ex.Message);
             }
 
             return ControllerUtils.HttpResults(patchRoombaStateResponseJson.ResponseCodeJson, patchRoombaStateResponseJson);

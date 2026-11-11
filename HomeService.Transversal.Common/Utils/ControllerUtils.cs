@@ -1,4 +1,6 @@
 using HomeService.Transversal.Common.Configuration;
+using HomeService.Transversal.JsonInterchange.Alexa;
+using HomeService.Transversal.Wrapper.Base;
 using HomeService.Transversal.Wrapper.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -38,5 +40,45 @@ public static class ControllerUtils
 
     #region Json
     private static IActionResult Json(int statusCode, object? content) => new JsonResult(content, JsonModelConfig.Default) { StatusCode = statusCode };
+    #endregion
+
+    #region ResponseResults
+
+    #region SetBaseResponseResult
+    public static void SetBaseResponseResult(BaseResponse baseResponse, BaseResponseJson baseResponseJson)
+    {
+        baseResponseJson.IsSuccess = baseResponse.IsSuccess;
+        baseResponseJson.Message = baseResponse.Message;
+        baseResponseJson.ResponseCodeJson = (ResponseCodesJson)baseResponse.ResponseCode;
+    }
+    #endregion
+
+    #region SetInvalidDataBaseResponseResult
+    public static void SetInvalidDataBaseResponseResult(BaseResponseJson baseResponseJson)
+    {
+        baseResponseJson.IsSuccess = false;
+        baseResponseJson.Message = "The data is invalid check the request";
+        baseResponseJson.ResponseCodeJson = ResponseCodesJson.INVALID_DATA;
+    }
+    #endregion
+
+    #region SetAlexaResponseResult
+    public static void SetAlexaResponseResult(AlexaResponseJson alexaResponseJson, ResponseCodesJson responseCodeJson, bool isSuccess, string message)
+    {
+        alexaResponseJson.BaseResponseJson.ResponseCodeJson = responseCodeJson;
+        alexaResponseJson.BaseResponseJson.IsSuccess = isSuccess;
+        alexaResponseJson.BaseResponseJson.Message = message;
+    }
+    #endregion
+
+    #region SetUnexpectedErrorResponseResult
+    public static void SetUnexpectedErrorResponseResult(BaseResponseJson baseResponseJson, string controller, string endpoint, string ex)
+    {
+        baseResponseJson.ResponseCodeJson = ResponseCodesJson.UNEXPECTED_ERROR;
+        baseResponseJson.IsSuccess = false;
+        baseResponseJson.Message = $"Unexpected error on -> {controller} -> {endpoint}: {ex}";
+    }
+    #endregion
+
     #endregion
 }
