@@ -115,7 +115,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.CreateRoomba(_validCreateRequest());
 
             CreateRoombaResponseJson responseJson = ResultAssert.Json<CreateRoombaResponseJson>(actionResult, 500);
-            Assert.Equal("Ha ocurrido un error al crear el roomba z.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> RoombaController -> CreateRoomba: z", responseJson.Message);
         }
         #endregion
 
@@ -212,7 +212,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.PatchRoombaState(new PatchRoombaStateRequestJson());
 
             PatchRoombaStateResponseJson responseJson = ResultAssert.Json<PatchRoombaStateResponseJson>(actionResult, 500);
-            Assert.Equal("Ha ocurrido un error al actualizar el estado del roomba w.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> RoombaController -> PatchRoombaState: w", responseJson.Message);
         }
         #endregion
     }

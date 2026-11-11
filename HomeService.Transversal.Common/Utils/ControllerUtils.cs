@@ -12,34 +12,30 @@ public static class ControllerUtils
     #region HttpResults
     public static IActionResult HttpResults(ResponseCodesJson responseCodesJson, object? content = null) => responseCodesJson switch
     {
-        ResponseCodesJson.OK => Json(StatusCodes.Status200OK, content),
-        ResponseCodesJson.CREATED => Json(StatusCodes.Status201Created, content),
-        ResponseCodesJson.ACCEPTED => Json(StatusCodes.Status202Accepted, content),
+        ResponseCodesJson.OK => _json(StatusCodes.Status200OK, content),
+        ResponseCodesJson.CREATED => _json(StatusCodes.Status201Created, content),
+        ResponseCodesJson.ACCEPTED => _json(StatusCodes.Status202Accepted, content),
         ResponseCodesJson.NO_CONTENT => new StatusCodeResult(StatusCodes.Status204NoContent),
-        ResponseCodesJson.BAD_REQUEST => Json(StatusCodes.Status400BadRequest, content),
-        ResponseCodesJson.UNAUTHORIZED => Json(StatusCodes.Status401Unauthorized, content),
-        ResponseCodesJson.FORBIDDEN => Json(StatusCodes.Status403Forbidden, content),
-        ResponseCodesJson.NOT_FOUND => Json(StatusCodes.Status404NotFound, content),
-        ResponseCodesJson.METHOD_NOT_ALLOWED => Json(StatusCodes.Status405MethodNotAllowed, content),
-        ResponseCodesJson.CONFLICT => Json(StatusCodes.Status409Conflict, content),
-        ResponseCodesJson.UNSUPPORTED_MEDIA_TYPE => Json(StatusCodes.Status415UnsupportedMediaType, content),
-        ResponseCodesJson.INTERNAL_SERVER_ERROR => Json(StatusCodes.Status500InternalServerError, content),
-        ResponseCodesJson.GATEWAY_TIMEOUT => Json(StatusCodes.Status504GatewayTimeout, content),
+        ResponseCodesJson.BAD_REQUEST => _json(StatusCodes.Status400BadRequest, content),
+        ResponseCodesJson.UNAUTHORIZED => _json(StatusCodes.Status401Unauthorized, content),
+        ResponseCodesJson.FORBIDDEN => _json(StatusCodes.Status403Forbidden, content),
+        ResponseCodesJson.NOT_FOUND => _json(StatusCodes.Status404NotFound, content),
+        ResponseCodesJson.METHOD_NOT_ALLOWED => _json(StatusCodes.Status405MethodNotAllowed, content),
+        ResponseCodesJson.CONFLICT => _json(StatusCodes.Status409Conflict, content),
+        ResponseCodesJson.UNSUPPORTED_MEDIA_TYPE => _json(StatusCodes.Status415UnsupportedMediaType, content),
+        ResponseCodesJson.INTERNAL_SERVER_ERROR => _json(StatusCodes.Status500InternalServerError, content),
+        ResponseCodesJson.GATEWAY_TIMEOUT => _json(StatusCodes.Status504GatewayTimeout, content),
 
-        ResponseCodesJson.ANY_ROOMBA_EXIST => Json(StatusCodes.Status409Conflict, content),
-        ResponseCodesJson.ERROR_READING_FILE => Json(StatusCodes.Status500InternalServerError, content),
-        ResponseCodesJson.MOVEMENT_NOT_FOUND => Json(StatusCodes.Status404NotFound, content),
-        ResponseCodesJson.ERROR_EMAIL => Json(StatusCodes.Status400BadRequest, content),
-        ResponseCodesJson.UNEXPECTED_ERROR => Json(StatusCodes.Status500InternalServerError, content),
-        ResponseCodesJson.INVALID_DATA => Json(StatusCodes.Status400BadRequest, content),
-        ResponseCodesJson.TOKEN_NO_VALID => Json(StatusCodes.Status401Unauthorized, content),
+        ResponseCodesJson.ANY_ROOMBA_EXIST => _json(StatusCodes.Status409Conflict, content),
+        ResponseCodesJson.ERROR_READING_FILE => _json(StatusCodes.Status500InternalServerError, content),
+        ResponseCodesJson.MOVEMENT_NOT_FOUND => _json(StatusCodes.Status404NotFound, content),
+        ResponseCodesJson.ERROR_EMAIL => _json(StatusCodes.Status400BadRequest, content),
+        ResponseCodesJson.UNEXPECTED_ERROR => _json(StatusCodes.Status500InternalServerError, content),
+        ResponseCodesJson.INVALID_DATA => _json(StatusCodes.Status400BadRequest, content),
+        ResponseCodesJson.TOKEN_NO_VALID => _json(StatusCodes.Status401Unauthorized, content),
 
-        _ => Json(StatusCodes.Status500InternalServerError, content)
+        _ => _json(StatusCodes.Status500InternalServerError, content)
     };
-    #endregion
-
-    #region Json
-    private static IActionResult Json(int statusCode, object? content) => new JsonResult(content, JsonModelConfig.Default) { StatusCode = statusCode };
     #endregion
 
     #region ResponseResults
@@ -62,15 +58,6 @@ public static class ControllerUtils
     }
     #endregion
 
-    #region SetAlexaResponseResult
-    public static void SetAlexaResponseResult(AlexaResponseJson alexaResponseJson, ResponseCodesJson responseCodeJson, bool isSuccess, string message)
-    {
-        alexaResponseJson.BaseResponseJson.ResponseCodeJson = responseCodeJson;
-        alexaResponseJson.BaseResponseJson.IsSuccess = isSuccess;
-        alexaResponseJson.BaseResponseJson.Message = message;
-    }
-    #endregion
-
     #region SetUnexpectedErrorResponseResult
     public static void SetUnexpectedErrorResponseResult(BaseResponseJson baseResponseJson, string controller, string endpoint, string ex)
     {
@@ -80,5 +67,18 @@ public static class ControllerUtils
     }
     #endregion
 
+    #region SetAlexaResponseResult
+    public static void SetAlexaResponseResult(AlexaResponseJson alexaResponseJson, ResponseCodesJson responseCodeJson, bool isSuccess, string message)
+    {
+        alexaResponseJson.BaseResponseJson.ResponseCodeJson = responseCodeJson;
+        alexaResponseJson.BaseResponseJson.IsSuccess = isSuccess;
+        alexaResponseJson.BaseResponseJson.Message = message;
+    }
+    #endregion
+
+    #endregion
+
+    #region _json
+    private static IActionResult _json(int statusCode, object? content) => new JsonResult(content, JsonModelConfig.Default) { StatusCode = statusCode };
     #endregion
 }

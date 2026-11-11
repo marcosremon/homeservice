@@ -280,7 +280,7 @@ namespace HomeService.Service.UnitTests.Endpoints
 
             HttpResponseMessage response = await Send(HttpMethod.Post, "/api/roomba/create-roomba", _roombaCreateBody);
 
-            await _assertBaseResponse(response, HttpStatusCode.InternalServerError, 500, false, "Ha ocurrido un error al crear el roomba conexion rechazada.");
+            await _assertBaseResponse(response, HttpStatusCode.InternalServerError, 998, false, "Unexpected error on -> RoombaController -> CreateRoomba: conexion rechazada");
         }
         #endregion
 
@@ -340,7 +340,7 @@ namespace HomeService.Service.UnitTests.Endpoints
 
             HttpResponseMessage response = await Send(HttpMethod.Post, "/api/sensor/presence-sensor/create-presence-sensor", body);
 
-            await _assertBaseResponse(response, HttpStatusCode.BadRequest, 999, false, "the callout, device name or device type is invalid");
+            await _assertBaseResponse(response, HttpStatusCode.BadRequest, 999, false, "The data is invalid check the request");
             Factory.PresenceSensorApplication.Verify(application => application.CreatePresenceSensor(It.IsAny<CreatePresenceSensorRequest>()), Times.Never);
         }
         #endregion

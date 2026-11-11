@@ -64,9 +64,9 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.TurnOnComputer();
 
             TurnOnComputerResponseJson responseJson = ResultAssert.Json<TurnOnComputerResponseJson>(actionResult, 500);
-            Assert.Equal(ResponseCodesJson.INTERNAL_SERVER_ERROR, responseJson.ResponseCodeJson);
+            Assert.Equal(ResponseCodesJson.UNEXPECTED_ERROR, responseJson.ResponseCodeJson);
             Assert.False(responseJson.IsSuccess);
-            Assert.Equal("Ha ocurrido un error al encender el ordenador boom.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> ChangeComputerStatusController -> TurnOnComputer: boom", responseJson.Message);
             Assert.DoesNotContain("InvalidOperationException", responseJson.Message);
         }
         #endregion
@@ -95,8 +95,8 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.TurnOffComputer();
 
             TurnOffComputerResponseJson responseJson = ResultAssert.Json<TurnOffComputerResponseJson>(actionResult, 500);
-            Assert.Equal(ResponseCodesJson.INTERNAL_SERVER_ERROR, responseJson.ResponseCodeJson);
-            Assert.Equal("Ha ocurrido un error al apagar el ordenador ssh caido.", responseJson.Message);
+            Assert.Equal(ResponseCodesJson.UNEXPECTED_ERROR, responseJson.ResponseCodeJson);
+            Assert.Equal("Unexpected error on -> ChangeComputerStatusController -> TurnOffComputer: ssh caido", responseJson.Message);
         }
         #endregion
 
@@ -128,7 +128,7 @@ namespace HomeService.Service.UnitTests.Controllers
             GetComputerStatusResponseJson responseJson = ResultAssert.Json<GetComputerStatusResponseJson>(actionResult, 500);
             Assert.False(responseJson.ComputerStatus);
             Assert.False(responseJson.IsSuccess);
-            Assert.Equal("Ha ocurrido un error al consultar el estado del ordenador ping.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> ChangeComputerStatusController -> GetComputerStatus: ping", responseJson.Message);
         }
         #endregion
     }

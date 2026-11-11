@@ -101,7 +101,7 @@ namespace HomeService.Service.UnitTests.Controllers
             CreatePresenceSensorResponseJson responseJson = ResultAssert.Json<CreatePresenceSensorResponseJson>(actionResult, 400);
             Assert.Equal(ResponseCodesJson.INVALID_DATA, responseJson.ResponseCodeJson);
             Assert.False(responseJson.IsSuccess);
-            Assert.Equal("the callout, device name or device type is invalid", responseJson.Message);
+            Assert.Equal("The data is invalid check the request", responseJson.Message);
             _presenceSensorApplication.Verify(application => application.CreatePresenceSensor(It.IsAny<CreatePresenceSensorRequest>()), Times.Never);
         }
         #endregion
@@ -134,7 +134,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.CreatePresenceSensor(_validCreateRequest());
 
             CreatePresenceSensorResponseJson responseJson = ResultAssert.Json<CreatePresenceSensorResponseJson>(actionResult, 500);
-            Assert.Equal("Ha ocurrido un error al crear el sensor de presencia db down.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> PresenceSensorController -> CreatePresenceSensor: db down", responseJson.Message);
         }
         #endregion
 
@@ -206,7 +206,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.PatchPresenceSensorData(_validPatchRequest());
 
             PatchPresenceSensorDataResponseJson responseJson = ResultAssert.Json<PatchPresenceSensorDataResponseJson>(actionResult, 500);
-            Assert.Equal("Ha ocurrido un error al modificar los datos del sensor de presencia timeout.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> PresenceSensorController -> PatchPresenceSensorData: timeout", responseJson.Message);
         }
         #endregion
     }

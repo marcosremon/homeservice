@@ -99,7 +99,7 @@ namespace HomeService.Service.UnitTests.Controllers
 
             CreateRainSensorResponseJson responseJson = ResultAssert.Json<CreateRainSensorResponseJson>(actionResult, 400);
             Assert.Equal(ResponseCodesJson.INVALID_DATA, responseJson.ResponseCodeJson);
-            Assert.Equal("the data is invalid", responseJson.Message);
+            Assert.Equal("The data is invalid check the request", responseJson.Message);
             _rainSensorApplication.Verify(application => application.CreateRainSensor(It.IsAny<CreateRainSensorRequest>()), Times.Never);
         }
         #endregion
@@ -127,7 +127,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.CreateRainSensor(_validCreateRequest());
 
             CreateRainSensorResponseJson responseJson = ResultAssert.Json<CreateRainSensorResponseJson>(actionResult, 500);
-            Assert.Equal("Ha ocurrido un error al crear el sensor de lluvia x.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> RainSensorController -> CreateRainSensor: x", responseJson.Message);
         }
         #endregion
 
@@ -170,7 +170,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.PatchRainSensor(requestJson);
 
             PatchRainSensorResponseJson responseJson = ResultAssert.Json<PatchRainSensorResponseJson>(actionResult, 400);
-            Assert.Equal("the callOut, device name or device type is invalid", responseJson.Message);
+            Assert.Equal("The data is invalid check the request", responseJson.Message);
             Assert.False(responseJson.RainStarted);
         }
         #endregion
@@ -185,7 +185,7 @@ namespace HomeService.Service.UnitTests.Controllers
 
             PatchRainSensorResponseJson responseJson = ResultAssert.Json<PatchRainSensorResponseJson>(actionResult, 500);
             Assert.False(responseJson.RainStarted);
-            Assert.Equal("Ha ocurrido un error al modificar los datos del sensor de lluvia y.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> RainSensorController -> PatchRainSensor: y", responseJson.Message);
         }
         #endregion
     }

@@ -91,7 +91,7 @@ namespace HomeService.Service.UnitTests.Controllers
 
             CreateTemperatureSensorResponseJson responseJson = ResultAssert.Json<CreateTemperatureSensorResponseJson>(actionResult, 400);
             Assert.Equal(ResponseCodesJson.INVALID_DATA, responseJson.ResponseCodeJson);
-            Assert.Equal("the data is invalid", responseJson.Message);
+            Assert.Equal("The data is invalid check the request", responseJson.Message);
             _temperatureSensorApplication.Verify(application => application.CreateTemperatureSensor(It.IsAny<CreateTemperatureSensorRequest>()), Times.Never);
         }
         #endregion
@@ -134,7 +134,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.CreateTemperatureSensor(_validCreateRequest());
 
             CreateTemperatureSensorResponseJson responseJson = ResultAssert.Json<CreateTemperatureSensorResponseJson>(actionResult, 500);
-            Assert.Equal("Ha ocurrido un error al crear el sensor de temperatura t.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> TemperatureSensorController -> CreateTemperatureSensor: t", responseJson.Message);
         }
         #endregion
 
@@ -186,7 +186,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.PatchTemperatureSensor(requestJson);
 
             PatchTemperatureSensorResponseJson responseJson = ResultAssert.Json<PatchTemperatureSensorResponseJson>(actionResult, 400);
-            Assert.Equal("the callOut, device name or device type is invalid", responseJson.Message);
+            Assert.Equal("The data is invalid check the request", responseJson.Message);
         }
         #endregion
 
@@ -199,7 +199,7 @@ namespace HomeService.Service.UnitTests.Controllers
             IActionResult actionResult = await _controller.PatchTemperatureSensor(new PatchTemperatureSensorRequestJson { CallOut = "c", DeviceName = "d", DeviceType = "t" });
 
             PatchTemperatureSensorResponseJson responseJson = ResultAssert.Json<PatchTemperatureSensorResponseJson>(actionResult, 500);
-            Assert.Equal("Ha ocurrido un error al modificar los datos del sensor de temperatura p.", responseJson.Message);
+            Assert.Equal("Unexpected error on -> TemperatureSensorController -> PatchTemperatureSensor: p", responseJson.Message);
         }
         #endregion
     }
