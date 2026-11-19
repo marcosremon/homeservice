@@ -1,10 +1,9 @@
-using System.Security.Cryptography;
-using System.Text;
 using HomeService.Transversal.Common.Configuration;
-using HomeService.Transversal.Common.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace HomeService.Transversal.Security.Filter;
 

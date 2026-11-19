@@ -1,4 +1,3 @@
-using HomeService.Transversal.Common.Utils;
 using Microsoft.Extensions.Configuration;
 
 namespace HomeService.Transversal.Common.Configuration;

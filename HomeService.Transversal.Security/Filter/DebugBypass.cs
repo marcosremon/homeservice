@@ -1,7 +1,6 @@
+using HomeService.Transversal.Common.Configuration;
 using System.Security.Cryptography;
 using System.Text;
-using HomeService.Transversal.Common.Configuration;
-using HomeService.Transversal.Common.Utils;
 
 namespace HomeService.Transversal.Security.Filter;
 

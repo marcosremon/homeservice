@@ -35,6 +35,7 @@ namespace HomeService.Service.WebApi.Controllers
         public async Task<IActionResult> SendAlexaOrder([FromHeader(Name = DebugBypass.HeaderName)] string? xDebugKey)
         {
             AlexaResponseJson alexaResponseJson = new AlexaResponseJson();
+            string outputMessage = string.Empty;
 
             try
             {
@@ -43,7 +44,8 @@ namespace HomeService.Service.WebApi.Controllers
 
                 if (!bypass && !await _alexaRequestVerifier.AmazonApprove(Request))
                 {
-                    ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.UNAUTHORIZED, "Llamada realizada por un dispositivo no autorizado");
+                    outputMessage = "Llamada realizada por un dispositivo no autorizado";
+                    ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.UNAUTHORIZED, outputMessage);
                 }
                 else
                 {
@@ -51,11 +53,13 @@ namespace HomeService.Service.WebApi.Controllers
 
                     if (alexaRequestJson?.AlexaRequestData is null)
                     {
-                        ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.BAD_REQUEST, "AlexaController -> SendAlexaOrder -> AlexaRequestData nula o ausente");
+                        outputMessage = "AlexaController -> SendAlexaOrder -> AlexaRequestData nula o ausente";
+                        ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.BAD_REQUEST, outputMessage);
                     }
                     else if (!bypass && !AlexaUtils.CheckSkillOrigin(alexaRequestJson.Session, _settings.AlexaSkillId))
                     {
-                        ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.UNAUTHORIZED, "Peticion de una skill no autorizada");
+                        outputMessage = "Peticion de una skill no autorizada";
+                        ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.UNAUTHORIZED, outputMessage);
                     }
                     else
                     {
@@ -72,15 +76,17 @@ namespace HomeService.Service.WebApi.Controllers
                         alexaResponseJson.Version = alexaResponse.Version;
                         alexaResponseJson.SessionAttributes = alexaResponse.SessionAttributes;
                         alexaResponseJson.AlexaResponseContent = alexaResponse.AlexaResponseContent;
+                        outputMessage = "All success";
 
-                        ControllerUtils.SetAlexaSuccessResponseResult(alexaResponseJson, "All success");
+                        ControllerUtils.SetAlexaSuccessResponseResult(alexaResponseJson, outputMessage);
                     }
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"AlexaController -> SendAlexaOrder -> Error inesperado {ex}");
-                ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.UNEXPECTED_ERROR, "Error inesperado al procesar la peticion");
+                outputMessage = "Error inesperado al procesar la peticion";
+                ControllerUtils.SetAlexaErrorResponseResult(alexaResponseJson, ResponseCodesJson.UNEXPECTED_ERROR, outputMessage);
             }
 
             return ControllerUtils.HttpResults(alexaResponseJson.BaseResponseJson.ResponseCodeJson, alexaResponseJson);
