@@ -1,7 +1,6 @@
 using HomeService.Application.DataTransferObject.Notification.SendNotification;
 using HomeService.Application.Interface.Service;
 using HomeService.Transversal.Common.Configuration;
-using HomeService.Transversal.Common.Utils;
 using HomeService.Transversal.Wrapper.Base;
 using System.Net;
 using System.Text;

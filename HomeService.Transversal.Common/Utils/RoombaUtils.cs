@@ -1,14 +1,16 @@
-using System.Security.Authentication;
-using System.Text.Json;
-using System.Text.Json.Nodes;
 using HomeService.Application.DataTransferObject.Roomba.PatchRoombaState;
 using HomeService.Application.Event;
 using HomeService.Domain.Model.Enum.Roomba;
 using HomeService.Transversal.Common.Configuration;
 using HomeService.Transversal.Common.Roomba;
 using HomeService.Transversal.Common.Roomba.Payload;
+using Microsoft.Extensions.Configuration;
 using MQTTnet;
 using MQTTnet.Formatter;
+using System.Reflection;
+using System.Security.Authentication;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace HomeService.Transversal.Common.Utils;
 
@@ -619,18 +621,27 @@ public static class RoombaUtils
     #endregion
 
     #region GetRoombaRoomsIds
-    private static List<string> GetRoombaRoomsIds(RoombaTarget roombaTarget) => roombaTarget switch
+    private static List<string> GetRoombaRoomsIds(RoombaTarget roombaTarget)
     {
-        RoombaTarget.KITCHEN => ["11"],
-        RoombaTarget.DIEGO => ["16"],
-        RoombaTarget.MARCOS => ["21"],
-        RoombaTarget.KITCHEN_AND_GRANDMOTHER => ["4", "11"],
-        RoombaTarget.BEDROOMS => ["21", "16"],
-        RoombaTarget.BEDROOM_AND_TOILET => ["23", "25"],
-        RoombaTarget.HALLWAY_AND_TOILET => ["19", "22", "24"],
-        RoombaTarget.LIVING_ROOM => ["1", "18"],
-        _ => []
-    };
+        if (roombaTarget == RoombaTarget.FULL_HOUSE)
+            return [];
+
+        string target = $"RoombaTarget_{roombaTarget}";
+
+        PropertyInfo? property = typeof(Settings)
+            .GetProperties()            
+            .FirstOrDefault(propertyInfo => propertyInfo.GetCustomAttribute<ConfigurationKeyNameAttribute>()?.Name == target);
+
+        string? roomIds = property?.GetValue(Settings.GetSettings()) as string;
+
+        // Sin regiones, el START limpiaria la casa entera en vez de la habitacion pedida.
+        if (string.IsNullOrWhiteSpace(roomIds))
+            throw new InvalidOperationException($"Falta {target} en el .env.");
+
+        return !roomIds.Contains(",") 
+            ? new List<string> { roomIds } 
+            : roomIds.Split(',').Select(id => id.Trim()).ToList();
+    }
     #endregion
 
     #region ParsePhase

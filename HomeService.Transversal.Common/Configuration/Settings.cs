@@ -103,6 +103,32 @@ public class Settings
     public string LanCachyosUser { get; set; } = string.Empty;
     #endregion
 
+    #region RoombaTarget
+    [ConfigurationKeyName("RoombaTarget_KITCHEN")]
+    public string RoombaTargetKitchen { get; set; } = string.Empty;
+
+    [ConfigurationKeyName("RoombaTarget_DIEGO")]
+    public string RoombaTargetDiego { get; set; } = string.Empty;
+
+    [ConfigurationKeyName("RoombaTarget_MARCOS")]
+    public string RoombaTargetMarcos { get; set; } = string.Empty;
+
+    [ConfigurationKeyName("RoombaTarget_KITCHEN_AND_GRANDMOTHER")]
+    public string RoombaTargetKitchenAndGrandmother { get; set; } = string.Empty;
+
+    [ConfigurationKeyName("RoombaTarget_BEDROOMS")]
+    public string RoombaTargetBedrooms { get; set; } = string.Empty;
+
+    [ConfigurationKeyName("RoombaTarget_BEDROOM_AND_TOILET")]
+    public string RoombaTargetBedroomAndToilet { get; set; } = string.Empty;
+
+    [ConfigurationKeyName("RoombaTarget_HALLWAY_AND_TOILET")]
+    public string RoombaTargetHallwayAndToilet { get; set; } = string.Empty;
+
+    [ConfigurationKeyName("RoombaTarget_LIVING_ROOM")]
+    public string RoombaTargetLivingRoom { get; set; } = string.Empty;
+    #endregion
+
     #endregion
 
     #region GetSettings
