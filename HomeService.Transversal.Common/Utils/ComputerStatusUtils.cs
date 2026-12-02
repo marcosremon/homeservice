@@ -50,8 +50,9 @@ public static class ComputerStatusUtils
     #endregion
 
     #region SendWakeOnLanPacket
-    // Envia el magic packet directamente por UDP.
-    public static async Task SendWakeOnLanPacket(string macAddress, string broadcastIp)
+    // Envia el magic packet directamente por UDP. El puerto solo lo cambian los tests:
+    // escuchar en el 9 exige root en Linux.
+    public static async Task SendWakeOnLanPacket(string macAddress, string broadcastIp, int port = WakeOnLanPort)
     {
         if (!MacPattern.IsMatch(macAddress))
             throw new ArgumentException($"MAC address invalida: {macAddress}", nameof(macAddress));
@@ -67,7 +68,7 @@ public static class ComputerStatusUtils
             macBytes.CopyTo(magicPacket, 6 + (repetition * macBytes.Length));
 
         using UdpClient udpClient = new UdpClient() { EnableBroadcast = true };
-        await udpClient.SendAsync(magicPacket, new IPEndPoint(IPAddress.Parse(broadcastIp), WakeOnLanPort));
+        await udpClient.SendAsync(magicPacket, new IPEndPoint(IPAddress.Parse(broadcastIp), port));
     }
     #endregion
 
