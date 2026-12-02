@@ -5,6 +5,9 @@
     <Project Path="HomeService.Application.Interface/HomeService.Application.Interface.csproj" Id="20c58302-7656-4f5f-a884-8f04fffbf6a0" />
     <Project Path="HomeService.Application.UseCase/HomeService.Application.UseCase.csproj" Id="13267435-7e76-4d63-872e-003270076f19" />
   </Folder>
+  <Folder Name="/AuxiliaryApplication/">
+    <Project Path="HomeService.AuxiliaryApplication.VersionUploader/HomeService.AuxiliaryApplication.VersionUploader.csproj" Id="acddda0c-e30b-4ae6-9b92-8fd38f6fe7fb" />
+  </Folder>
   <Folder Name="/docs/" />
   <Folder Name="/docs/decisions/">
     <File Path="docs/decisions/0001-transversal-wrapper.md" />

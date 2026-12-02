@@ -17,6 +17,7 @@ API de domótica en ASP.NET Core (.NET 10): skill de Alexa, roomba, luces y term
 | `Infraestructure.BackgroundTasks` | Application.Interface, Application.Event, Application.DataTransferObject, Transversal.Common |
 | `Infraestructure.Persistence` | Application.Interface, Application.UseCase, Domain.Model, Infraestructure.Gateway, Infraestructure.BackgroundTasks, Transversal.Common, Transversal.Security |
 | `Service.WebApi` | Infraestructure.Persistence, Transversal.Common, Transversal.Security |
+| `AuxiliaryApplication.VersionUploader` | nada: lanza `dotnet test` sobre `Service.UnitTests` y, si pasan, `docker compose` en `~/docker/homeservice` |
 
 Reglas que no se ven leyendo el código:
 - **Solo `Service.WebApi` referencia `Infraestructure.Persistence`.** Persistence registra la DI de toda la solución (`AddInfrastructureServices`), así que si Gateway, BackgroundTasks o Security la referenciaran habría un ciclo. Se depende de interfaces de `Application.Interface`. → [0004](docs/decisions/0004-persistence-registra-todo.md)
