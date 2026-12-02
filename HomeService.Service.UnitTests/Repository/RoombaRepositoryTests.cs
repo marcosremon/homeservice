@@ -126,7 +126,7 @@ namespace HomeService.Service.UnitTests.Repository
             ApplicationDbContext context = NewContext();
             Roomba roomba = Assert.Single(context.Roombas);
 
-            Assert.InRange(roomba.LastRoombaActivation, before, after);
+            AssertDatabaseDate(roomba.LastRoombaActivation, before, after);
             Assert.Equal(roomba.LastRoombaActivation, roomba.LastSeen);
             Assert.Equal("KITCHEN", roomba.LastTarget);
             Assert.Equal("RUN", roomba.Phase);
@@ -173,7 +173,7 @@ namespace HomeService.Service.UnitTests.Repository
             ApplicationDbContext context = NewContext();
             Roomba roomba = Assert.Single(context.Roombas);
 
-            Assert.InRange(roomba.LastRoombaEnd, before, after);
+            AssertDatabaseDate(roomba.LastRoombaEnd, before, after);
             Assert.Equal(42, roomba.LastCleanDurationMinutes);
             Assert.Equal("CHARGE", roomba.Phase);
         }
@@ -248,7 +248,7 @@ namespace HomeService.Service.UnitTests.Repository
             Assert.Equal("pmap-2", roomba.PmapId);
             Assert.Equal("version-2", roomba.UserPmapvId);
             Assert.True(roomba.IsOnline);
-            Assert.InRange(roomba.LastSeen, before, after);
+            AssertDatabaseDate(roomba.LastSeen, before, after);
         }
         #endregion
     }

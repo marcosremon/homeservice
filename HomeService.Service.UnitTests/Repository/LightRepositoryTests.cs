@@ -113,7 +113,7 @@ namespace HomeService.Service.UnitTests.Repository
 
             Light light = Assert.Single(NewContext().Lights);
             Assert.True(light.IsOn);
-            Assert.InRange(light.LastStatusChange, before, after);
+            AssertDatabaseDate(light.LastStatusChange, before, after);
         }
         #endregion
 

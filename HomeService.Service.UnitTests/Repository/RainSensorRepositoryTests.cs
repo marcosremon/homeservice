@@ -74,7 +74,7 @@ namespace HomeService.Service.UnitTests.Repository
             Assert.Equal(1200, rainSensor.AdcValue);
             Assert.Equal(70, rainSensor.WetnessPercent);
             Assert.True(rainSensor.IsRaining);
-            Assert.InRange(rainSensor.MeasureAt, before, after);
+            AssertDatabaseDate(rainSensor.MeasureAt, before, after);
             Assert.Equal(rainSensor.MeasureAt, rainSensor.LastDetectedRain);
         }
         #endregion
@@ -179,7 +179,7 @@ namespace HomeService.Service.UnitTests.Repository
             Assert.True(rainSensor.IsRaining);
             Assert.Equal(900, rainSensor.AdcValue);
             Assert.Equal(80, rainSensor.WetnessPercent);
-            Assert.InRange(rainSensor.MeasureAt, before, after);
+            AssertDatabaseDate(rainSensor.MeasureAt, before, after);
             Assert.Equal(rainSensor.MeasureAt, rainSensor.LastDetectedRain);
         }
         #endregion

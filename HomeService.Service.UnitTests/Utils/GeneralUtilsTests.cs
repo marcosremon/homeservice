@@ -52,7 +52,7 @@ namespace HomeService.Service.UnitTests.Utils
         public void UtcNow_HasUnspecifiedKindAndUtcValue()
         {
             DateTime before = DateTime.UtcNow;
-            DateTime now = DateTime.UtcNow ;
+            DateTime now = GeneralUtils.UtcNow();
             DateTime after = DateTime.UtcNow;
 
             Assert.Equal(DateTimeKind.Unspecified, now.Kind);

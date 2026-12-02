@@ -71,7 +71,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                     Presence = createPresenceSensorRequest.Presence,
                     DistanceCm = createPresenceSensorRequest.DistanceCm,
                     Motion = createPresenceSensorRequest.Motion,
-                    LastDetectedPresence = createPresenceSensorRequest.Presence ? DateTime.UtcNow : DateTime.MinValue,
+                    LastDetectedPresence = createPresenceSensorRequest.Presence ? GeneralUtils.UtcNow() : DateTime.MinValue,
                 };
 
                 _context.PresenceSensors.Add(presenceSensor);
@@ -154,7 +154,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                             presenceSensor.Motion = patchPresenceSensorDataRequest.Motion;
 
                             if (patchPresenceSensorDataRequest.Presence)
-                                presenceSensor.LastDetectedPresence = DateTime.UtcNow ;
+                                presenceSensor.LastDetectedPresence = GeneralUtils.UtcNow();
 
                             await _context.SaveChangesAsync();
 

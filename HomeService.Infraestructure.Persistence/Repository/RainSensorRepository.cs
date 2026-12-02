@@ -69,7 +69,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                     _context.Devices.Add(device);
                     await _context.SaveChangesAsync();
 
-                    DateTime measureAt = DateTime.UtcNow ;
+                    DateTime measureAt = GeneralUtils.UtcNow();
 
                     RainSensor rainSensor = new RainSensor
                     {
@@ -153,7 +153,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                             if (!string.IsNullOrEmpty(patchRainSensorRequest.MacAddress))
                                 device.MacAddress = patchRainSensorRequest.MacAddress;
 
-                            DateTime measureAt = DateTime.UtcNow ;
+                            DateTime measureAt = GeneralUtils.UtcNow();
                             bool wasRaining = rainSensor.IsRaining;
 
                             rainSensor.AdcValue = patchRainSensorRequest.AdcValue;

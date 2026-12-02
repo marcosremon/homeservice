@@ -37,4 +37,11 @@ public static class GeneralUtils
     public static TEnum? ParseEnumExact<TEnum>(string? value) where TEnum : struct, Enum
         => Enum.TryParse(value, ignoreCase: false, out TEnum parsed) ? parsed : null;
     #endregion
+
+    #region UtcNow
+    // Kind Unspecified a proposito, igual que el .replace(tzinfo = None) de python:
+    // las columnas son timestamp without time zone y Npgsql rechaza escribir en
+    // ellas un DateTime con Kind Utc. Todo lo que se guarde en la BBDD sale de aqui.
+    public static DateTime UtcNow() => DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Unspecified);
+    #endregion
 }

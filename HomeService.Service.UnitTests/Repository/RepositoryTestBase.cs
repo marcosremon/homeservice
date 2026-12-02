@@ -69,6 +69,17 @@ namespace HomeService.Service.UnitTests.Repository
         }
         #endregion
 
+        #region AssertDatabaseDate
+        // Las columnas de fecha son timestamp without time zone y Npgsql rechaza
+        // escribir en ellas un DateTime con Kind Utc (ADR 0003). InMemory no lo
+        // comprueba, asi que se mira a mano: GeneralUtils.UtcNow(), no DateTime.UtcNow.
+        protected static void AssertDatabaseDate(DateTime value, DateTime from, DateTime to)
+        {
+            Assert.InRange(value, from, to);
+            Assert.NotEqual(DateTimeKind.Utc, value.Kind);
+        }
+        #endregion
+
         #region Dispose
         public void Dispose()
         {

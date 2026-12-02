@@ -75,7 +75,7 @@ namespace HomeService.Service.UnitTests.Repository
             Assert.True(presenceSensor.Presence);
             Assert.Equal(120, presenceSensor.DistanceCm);
             Assert.Equal("moving", presenceSensor.Motion);
-            Assert.InRange(presenceSensor.LastDetectedPresence, before, after);
+            AssertDatabaseDate(presenceSensor.LastDetectedPresence, before, after);
         }
         #endregion
 
@@ -172,7 +172,7 @@ namespace HomeService.Service.UnitTests.Repository
             Assert.True(presenceSensor.Presence);
             Assert.Equal(80, presenceSensor.DistanceCm);
             Assert.Equal("static", presenceSensor.Motion);
-            Assert.InRange(presenceSensor.LastDetectedPresence, before, after);
+            AssertDatabaseDate(presenceSensor.LastDetectedPresence, before, after);
         }
         #endregion
 

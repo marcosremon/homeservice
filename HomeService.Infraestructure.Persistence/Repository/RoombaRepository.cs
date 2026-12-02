@@ -116,7 +116,7 @@ namespace HomeService.Infraestructure.Persistence.Repository
                 {
                     // La hora del evento la pone el servidor al procesar la peticion, no la
                     // que mande el dispositivo.
-                    DateTime eventTime = DateTime.UtcNow ;
+                    DateTime eventTime = GeneralUtils.UtcNow();
 
                     if (patchRoombaStateRequest.IsActivation)
                     {
