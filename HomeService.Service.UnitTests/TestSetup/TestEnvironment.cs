@@ -40,6 +40,16 @@ namespace HomeService.Service.UnitTests.TestSetup
                 ["LAN_COMPUTER_MAC"] = "00:00:5E:00:53:01",
                 ["LAN_BROADCAST_IP"] = "127.0.0.1",
                 ["LAN_CACHYOS_USER"] = "unit_tests",
+                // Regiones fijas para no depender del .env de cada maquina. El pasillo
+                // lleva espacios a proposito: GetRoombaRoomsIds tiene que limpiarlos.
+                ["RoombaTarget_KITCHEN"] = "11",
+                ["RoombaTarget_DIEGO"] = "16",
+                ["RoombaTarget_MARCOS"] = "21",
+                ["RoombaTarget_KITCHEN_AND_GRANDMOTHER"] = "4,11",
+                ["RoombaTarget_BEDROOMS"] = "21,16",
+                ["RoombaTarget_BEDROOM_AND_TOILET"] = "23,25",
+                ["RoombaTarget_HALLWAY_AND_TOILET"] = "19, 22 ,24",
+                ["RoombaTarget_LIVING_ROOM"] = "1,18",
             };
 
             foreach (KeyValuePair<string, string> variable in variables)

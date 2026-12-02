@@ -95,7 +95,7 @@ public static class RoombaUtils
     // Vuelca un mensaje del shadow sobre el estado que vamos acumulando. La roomba
     // manda el estado unas veces plano y otras dentro de state.reported, de ahi el
     // desdoble.
-    private static void ApplyStateMessage(string rawPayload, RoombaState roombaState, RoombaTarget? roombaTarget, RoombaAction? roombaAction = null)
+    internal static void ApplyStateMessage(string rawPayload, RoombaState roombaState, RoombaTarget? roombaTarget, RoombaAction? roombaAction = null)
     {
         try
         {
@@ -594,7 +594,7 @@ public static class RoombaUtils
     #endregion
 
     #region BuildPayload
-    private static RoombaPayload BuildPayload(RoombaAction roombaAction, List<string> roomIds, string pmapId, string pmapVersion)
+    internal static RoombaPayload BuildPayload(RoombaAction roombaAction, List<string> roomIds, string pmapId, string pmapVersion)
     {
         string command = roombaAction.ToString().ToLowerInvariant();
         long unixTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -621,7 +621,7 @@ public static class RoombaUtils
     #endregion
 
     #region GetRoombaRoomsIds
-    private static List<string> GetRoombaRoomsIds(RoombaTarget roombaTarget)
+    internal static List<string> GetRoombaRoomsIds(RoombaTarget roombaTarget)
     {
         if (roombaTarget == RoombaTarget.FULL_HOUSE)
             return [];
@@ -645,7 +645,7 @@ public static class RoombaUtils
     #endregion
 
     #region ParsePhase
-    private static RoombaPhase? ParsePhase(string? phase) => phase switch
+    internal static RoombaPhase? ParsePhase(string? phase) => phase switch
     {
         "charge" => RoombaPhase.CHARGE,
         "run" => RoombaPhase.RUN,
